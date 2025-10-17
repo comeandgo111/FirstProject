@@ -1,4 +1,4 @@
-rem 首先配置cmake，然后make编译程序，生成的exe文件放在bin目录下
+rem 
 @echo off
 pushd .
 
