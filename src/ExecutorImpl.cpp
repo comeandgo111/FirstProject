@@ -12,6 +12,13 @@ namespace adas{
         return new(std::nothrow) ExecutorImpl(pose); //只在C++17下有效
     }
     void ExecutorImpl::Execute(const std::string &commands) noexcept {
-        
+        for(const auto cmd : commands){
+            if(cmd == 'M'){
+                if(pose.heading == 'E')         {++pose.x;}
+                else if(pose.heading == 'W')    {--pose.x;}
+                else if(pose.heading == 'N')    {++pose.y;}
+                else if(pose.heading == 'S')    {--pose.y;}
+            }
+        }
     }
 }
