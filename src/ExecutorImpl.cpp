@@ -11,4 +11,7 @@ namespace adas{
     Executor *Executor::NewExecutor(const Pose &pose) noexcept{
         return new(std::nothrow) ExecutorImpl(pose); //只在C++17下有效
     }
+    void ExecutorImpl::Execute(const std::string &commands) noexcept {
+        
+    }
 }
