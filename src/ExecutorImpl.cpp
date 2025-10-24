@@ -21,7 +21,9 @@ namespace adas{
                 cmder->DoOperate(*this); //执行MoveCommand的DoOperate，即Move
             }
             else if(cmd == 'L'){
-                TurnLeft();
+                std::unique_ptr<TurnLeftCommand> cmder = std::make_unique<TurnLeftCommand>();
+                //*this就是ExecutorImpl实例对象，作为实参传递给DoOperate方法
+                cmder->DoOperate(*this);
             }
             else if(cmd == 'R'){
                 TurnRight();
