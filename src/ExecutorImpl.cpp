@@ -26,7 +26,9 @@ namespace adas{
                 cmder->DoOperate(*this);
             }
             else if(cmd == 'R'){
-                TurnRight();
+                std::unique_ptr<TurnRightCommand> cmder = std::make_unique<TurnRightCommand>();
+                //*this就是ExecutorImpl实例对象，作为实参传递给DoOperate方法
+                cmder->DoOperate(*this);
             }
             else if(cmd == 'F'){
                 isfast = !isfast;

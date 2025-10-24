@@ -42,5 +42,14 @@ namespace adas
                     executor.TurnLeft();
                 }
         };
+    private:
+        class TurnRightCommand final //定义一个嵌套类TurnRight，完成TurnRight动作（ L指令）
+        {
+            public:
+                void DoOperate(ExecutorImpl& executor) const noexcept
+                {
+                    executor.TurnRight();
+                }
+        };
     };
 }
