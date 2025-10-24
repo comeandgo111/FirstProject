@@ -1,4 +1,5 @@
 #include "ExecutorImpl.hpp"
+#include<memory>
 #include <new>
 
 namespace adas{
@@ -14,39 +15,15 @@ namespace adas{
     void ExecutorImpl::Execute(const std::string &commands) noexcept {
         for(const auto cmd : commands){
             if(cmd == 'M'){
-                // if(!isfast){
-                //     if(pose.heading == 'E')         {++pose.x;}
-                //     else if(pose.heading == 'W')    {--pose.x;}
-                //     else if(pose.heading == 'N')    {++pose.y;}
-                //     else if(pose.heading == 'S')    {--pose.y;}
-                // }
-                // else{
-                //     //
-                // }
-                Move();
+                //智能指针指向MoveCommand实例，不用担心delete了
+                std::unique_ptr<MoveCommand> cmder = std::make_unique<MoveCommand>();
+                //*this就是ExecutorImpl实例对象，作为实参传递给DoOperate方法
+                cmder->DoOperate(*this); //执行MoveCommand的DoOperate，即Move
             }
             else if(cmd == 'L'){
-                // if(!isfast){
-                //     if(pose.heading == 'E')      pose.heading = 'N';
-                //     else if(pose.heading == 'W') pose.heading = 'S';
-                //     else if(pose.heading == 'N') pose.heading = 'W';
-                //     else if(pose.heading == 'S') pose.heading = 'E';
-                // }
-                // else{
-                //     //
-                // }
                 TurnLeft();
             }
             else if(cmd == 'R'){
-                // if(!isfast){
-                //     if(pose.heading == 'E')      pose.heading = 'S';
-                //     else if(pose.heading == 'W') pose.heading = 'N';
-                //     else if(pose.heading == 'N') pose.heading = 'E';
-                //     else if(pose.heading == 'S') pose.heading = 'W';
-                // }
-                // else{
-                //     //
-                // }
                 TurnRight();
             }
             else if(cmd == 'F'){
