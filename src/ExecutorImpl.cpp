@@ -15,22 +15,42 @@ namespace adas{
     void ExecutorImpl::Execute(const std::string &commands) noexcept {
         for(const auto cmd : commands){
             std::unique_ptr<ICommand> cmder;
-            if(cmd == 'M'){
-                //智能指针指向子类MoveCommand实例
-                cmder = std::make_unique<MoveCommand>();
-            }
-            else if(cmd == 'L'){
-                cmder = std::make_unique<TurnLeftCommand>();
-            }
-            else if(cmd == 'R'){
-                cmder = std::make_unique<TurnRightCommand>();
-            }
-            else if(cmd == 'F'){
+            if(cmd == 'F'){
                 isfast = !isfast;
             }
+            else if (isfast) {
+                // 快速模式
+                if (cmd == 'M') {
+                    Move(); // 快速模式下移动两次
+                    Move();
+                } else if (cmd == 'L') {
+                    Move(); // 快速模式下先移动一次
+                    TurnLeft();
+                } else if (cmd == 'R') {
+                    Move(); // 快速模式下先移动一次
+                    TurnRight();
+                }
+            } 
+            else if(cmd == 'F'){
+                    isfast = !isfast;
+                }
+            else{
+                if(cmd == 'M'){
+                    //智能指针指向子类MoveCommand实例
+                    cmder = std::make_unique<MoveCommand>();
+                }
+                else if(cmd == 'L'){
+                    cmder = std::make_unique<TurnLeftCommand>();
+                }
+                else if(cmd == 'R'){
+                    cmder = std::make_unique<TurnRightCommand>();
+                }
+                
+        
             if(cmder){
                 cmder->DoOperate(*this);
             }
+        }
 
         }
     }
