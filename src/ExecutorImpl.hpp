@@ -24,29 +24,37 @@ namespace adas
         Pose pose;
         bool isfast;
     private:
-        class MoveCommand final //定义一个嵌套类MoveCommand，完成Move动作（ M指令）
+        class ICommand
+        {
+            public:
+                virtual ~ICommand() noexcept = default;
+                virtual void DoOperate(ExecutorImpl& executor) const noexcept = 0;
+        };
+    
+    private:
+        class MoveCommand final : public ICommand //定义一个嵌套类MoveCommand，完成Move动作（ M指令）
         {
             public:
                 //执行Move动作，需要委托ExecutorImp&执行器来完成动作
-                void DoOperate(ExecutorImpl& executor) const noexcept
+                void DoOperate(ExecutorImpl& executor) const noexcept override
                 {
                     executor.Move();
                 }
         };
     private:
-        class TurnLeftCommand final //定义一个嵌套类TurnLeft，完成TurnLeft动作（ L指令）
+        class TurnLeftCommand final : public ICommand //定义一个嵌套类TurnLeft，完成TurnLeft动作（ L指令）
         {
             public:
-                void DoOperate(ExecutorImpl& executor) const noexcept
+                void DoOperate(ExecutorImpl& executor) const noexcept override
                 {
                     executor.TurnLeft();
                 }
         };
     private:
-        class TurnRightCommand final //定义一个嵌套类TurnRight，完成TurnRight动作（ L指令）
+        class TurnRightCommand final : public ICommand //定义一个嵌套类TurnRight，完成TurnRight动作（ L指令）
         {
             public:
-                void DoOperate(ExecutorImpl& executor) const noexcept
+                void DoOperate(ExecutorImpl& executor) const noexcept override
                 {
                     executor.TurnRight();
                 }
