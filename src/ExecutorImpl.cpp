@@ -3,7 +3,7 @@
 #include <new>
 
 namespace adas{
-    ExecutorImpl::ExecutorImpl(const Pose &pose) noexcept :pose(pose) ,isfast(false) {}
+    ExecutorImpl::ExecutorImpl(const Pose &pose) noexcept :pose(pose) ,fast(false) {}
 
     Pose ExecutorImpl::Query(void) const noexcept{
         return pose;
@@ -16,42 +16,20 @@ namespace adas{
         for(const auto cmd : commands){
             std::unique_ptr<ICommand> cmder;
             if(cmd == 'F'){
-                isfast = !isfast;
+                cmder = std::make_unique<FastCommand>();
             }
-            else if (isfast) {
-                // 快速模式
-                if (cmd == 'M') {
-                    Move(); // 快速模式下移动两次
-                    Move();
-                } else if (cmd == 'L') {
-                    Move(); // 快速模式下先移动一次
-                    TurnLeft();
-                } else if (cmd == 'R') {
-                    Move(); // 快速模式下先移动一次
-                    TurnRight();
-                }
+            else if (cmd == 'M') {
+                cmder = std::make_unique<MoveCommand>();
             } 
-            else if(cmd == 'F'){
-                    isfast = !isfast;
-                }
-            else{
-                if(cmd == 'M'){
-                    //智能指针指向子类MoveCommand实例
-                    cmder = std::make_unique<MoveCommand>();
-                }
-                else if(cmd == 'L'){
-                    cmder = std::make_unique<TurnLeftCommand>();
-                }
-                else if(cmd == 'R'){
-                    cmder = std::make_unique<TurnRightCommand>();
-                }
-                
-        
+            else if (cmd == 'L') {
+                cmder = std::make_unique<TurnLeftCommand>();
+            } 
+            else if (cmd == 'R') {
+                cmder = std::make_unique<TurnRightCommand>();
+            }
             if(cmder){
                 cmder->DoOperate(*this);
             }
-        }
-
         }
     }
     void ExecutorImpl::Move() noexcept
@@ -80,6 +58,12 @@ namespace adas{
         else if(pose.heading == 'W') pose.heading = 'N';
         else if(pose.heading == 'N') pose.heading = 'E';
         else if(pose.heading == 'S') pose.heading = 'W';
+    }
+    void ExecutorImpl::Fast() noexcept{
+        fast=!fast;
+    }
+    bool ExecutorImpl::IsFast() const noexcept {
+        return fast;
     }
 
 }

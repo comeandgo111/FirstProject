@@ -20,9 +20,11 @@ namespace adas
         void Move(void) noexcept;
         void TurnLeft(void) noexcept;
         void TurnRight(void) noexcept;
+        void Fast(void) noexcept; //切换加速状态
+        bool IsFast(void) const noexcept;
     private:
         Pose pose;
-        bool isfast;
+        bool fast{false};
     private:
         class ICommand
         {
@@ -39,6 +41,10 @@ namespace adas
                 void DoOperate(ExecutorImpl& executor) const noexcept override
                 {
                     executor.Move();
+                    if(executor.IsFast())
+                    {
+                        executor.Move();
+                    }
                 }
         };
     private:
@@ -47,6 +53,10 @@ namespace adas
             public:
                 void DoOperate(ExecutorImpl& executor) const noexcept override
                 {
+                    if(executor.IsFast())
+                    {
+                        executor.Move();
+                    }
                     executor.TurnLeft();
                 }
         };
@@ -56,7 +66,19 @@ namespace adas
             public:
                 void DoOperate(ExecutorImpl& executor) const noexcept override
                 {
+                    if(executor.IsFast())
+                    {
+                        executor.Move();
+                    }
                     executor.TurnRight();
+                }
+        };
+    private:
+        class FastCommand final : public ICommand
+        {
+            void DoOperate(ExecutorImpl& executor) const noexcept override
+                {
+                    executor.Fast();
                 }
         };
     };
