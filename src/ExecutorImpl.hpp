@@ -18,6 +18,8 @@ namespace adas
         void Execute(const std::string &commands) noexcept override;
     private:
         void Move(void) noexcept;
+        void TurnLeft(void) noexcept;
+        void TurnRight(void) noexcept;
     private:
         Pose pose;
         bool isfast;
